@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini blog Django</title>
+<style>
+body{font-family:Georgia,serif;max-width:720px;margin:30px auto;padding:0 14px;background:#faf7f2;color:#2b2b2b}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #2b2b2b}
+a{color:#9a3412}.card{background:#fff;padding:14px;margin:14px 0;border-radius:8px;box-shadow:0 1px 3px #0002}
+input,textarea{width:100%;padding:8px;margin:4px 0 10px;box-sizing:border-box;font:inherit}
+button,.btn{background:#9a3412;color:#fff;border:0;padding:8px 14px;border-radius:6px;text-decoration:none;cursor:pointer}
+.msg{background:#dcfce7;padding:8px;border-radius:6px}small{color:#666}ul.errorlist{color:#b91c1c}
+</style></head><body>
+<header><h1><a href="{% url 'list' %}" style="text-decoration:none">Mini blog</a></h1><a class="btn" href="{% url 'create' %}">Écrire</a></header>
+{% for m in messages %}<p class="msg">{{ m }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</body></html>

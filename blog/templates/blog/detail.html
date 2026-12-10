@@ -1,0 +1,7 @@
+{% extends "blog/base.html" %}
+{% block content %}
+<div class="card"><h2>{{ article.title }}</h2>
+<small>par {{ article.author }} · {{ article.created|date:"d/m/Y H:i" }}</small>
+<p>{{ article.content|linebreaksbr }}</p>
+<form method="post" action="{% url 'delete' article.pk %}" onsubmit="return confirm('Supprimer ?')">{% csrf_token %}<button>Supprimer</button></form></div>
+{% endblock %}

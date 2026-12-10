@@ -1,0 +1,9 @@
+{% extends "blog/base.html" %}
+{% block content %}
+<form method="get"><input name="q" value="{{ q }}" placeholder="Rechercher un titre…"></form>
+{% for a in articles %}
+<div class="card"><h2><a href="{% url 'detail' a.pk %}">{{ a.title }}</a></h2>
+<small>par {{ a.author }} · {{ a.created|date:"d/m/Y H:i" }}</small>
+<p>{{ a.content|truncatewords:30 }}</p></div>
+{% empty %}<p>Aucun article pour le moment.</p>{% endfor %}
+{% endblock %}
